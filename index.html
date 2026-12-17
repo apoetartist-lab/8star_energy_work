@@ -207,6 +207,57 @@ main{width:100%;overflow:hidden}
 .online-session-note p:last-child{margin-bottom:0}
 @media(max-width:520px){.events-cta{padding:13px 15px;font-size:13px;letter-spacing:.02em}.events-cta .button-icon-calendar{margin-right:9px}.online-session-note{padding-left:24px;padding-right:20px}.online-session-note h3{font-size:21px}}
 .contact .contact-line{background:#fff;color:#111;margin-top:4px}
+
+/* 2026-12-17: wide-screen editorial layout. Mobile rules unchanged. */
+@media (min-width: 1040px) {
+  :root { --pad: clamp(72px, 6.4vw, 116px); }
+  .section { padding-top: clamp(90px, 8vw, 140px); padding-bottom: clamp(90px, 8vw, 140px); }
+  #about > .section-inner, #session > .section-inner,
+  #workshop > .section-inner, #events > .section-inner,
+  #soul-blueprint > .section-inner, #research > .section-inner { max-width: 1320px; }
+  :is(#about > .section-inner, #session .subsection, #workshop > .section-inner,
+      #soul-blueprint > .section-inner, #research > .section-inner) {
+    display: grid;
+    grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+    column-gap: clamp(42px, 5.5vw, 92px);
+    grid-template-rows: auto auto auto auto minmax(0, 1fr);
+    align-items: start;
+  }
+  :is(#about > .section-inner, #session .subsection, #workshop > .section-inner,
+      #soul-blueprint > .section-inner, #research > .section-inner) > .kicker { grid-column: 1; grid-row: 1; }
+  :is(#about > .section-inner, #session .subsection, #workshop > .section-inner,
+      #soul-blueprint > .section-inner, #research > .section-inner) > :is(.h1,.h2) {
+    grid-column: 1; grid-row: 2; margin-bottom: 28px;
+    overflow-wrap: anywhere;
+  }
+  :is(#session .subsection, #workshop > .section-inner, #soul-blueprint > .section-inner,
+      #research > .section-inner) > .body { grid-column: 1; grid-row: 3; margin-bottom: 24px; }
+  :is(#about > .section-inner, #session .subsection, #workshop > .section-inner,
+      #soul-blueprint > .section-inner, #research > .section-inner) > .cta-row {
+    grid-column: 1; grid-row: 4; align-self: start; margin-top: 4px;
+  }
+  :is(#about > .section-inner, #session .subsection, #workshop > .section-inner,
+      #soul-blueprint > .section-inner, #research > .section-inner) > .image-box {
+    grid-column: 2; grid-row: 1 / 6; width: 100%; max-width: 640px;
+    margin: 0 0 0 auto; align-self: start; justify-self: end;
+  }
+  #about > .section-inner { grid-template-rows: auto auto auto auto auto minmax(0, 1fr); }
+  #about .lead { grid-column: 1; grid-row: 3; margin-bottom: 24px; }
+  #about .section-inner > .body { grid-column: 1; grid-row: 4; margin-bottom: 24px; }
+  #about .section-inner > .cta-row { grid-row: 5; }
+  #about .section-inner > .image-box { grid-row: 1 / 7; }
+  #session .subsection > .voice-block { grid-column: 1 / -1; grid-row: 6; width: 100%; max-width: 760px; margin: 62px auto 0; }
+  #session .subsection { margin-bottom: clamp(88px, 9vw, 140px); }
+  #session .subsection:last-of-type { margin-bottom: 64px; }
+  #session .section-inner > .online-session-note { max-width: 760px; }
+  #events .body { max-width: 760px; }
+  #events .cta-row { align-items: center; }
+  #events .events-cta { width: auto; min-width: min(100%, 420px); }
+  #research > .section-inner { grid-template-rows: auto auto 1fr; }
+  #research .section-inner > .image-box { grid-row: 1 / 4; }
+  .h1 { font-size: clamp(38px, 3.5vw, 54px); }
+  .h2 { font-size: clamp(31px, 2.8vw, 44px); }
+}
 </style>
 </head>
 <body>
